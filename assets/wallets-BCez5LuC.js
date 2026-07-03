@@ -1,0 +1,4 @@
+import"./style-Bs521Bt5.js";import{t as e}from"./header-Cv3DZGmB.js";var t=`http://localhost:3000/`,n=localStorage.getItem(`userId`);async function r(r){if(!n){location.href=`/sign-in/`;return}let i=await(await fetch(`${t}users/${n}`)).json();e(i),document.querySelector(`.user-email`).textContent=i.email;let a=document.querySelector(`.wallets__grid`);a&&(a.innerHTML=``,r.forEach(e=>{let t=document.createElement(`div`);t.classList.add(`wallets__card`),t.innerHTML=`
+            <h3>${e.name}</h3>
+            <p>${e.currency}</p>
+        `,a.appendChild(t)}))}function i(){if(!n){console.log(`Пользователь не авторизован`),location.href=`/sign-in`;return}fetch(`${t}wallets?userId=${n}`).then(e=>e.json()).then(e=>r(e)).catch(e=>console.error(`Ошибка при получении всех кошельков:`,e))}i();

@@ -1,0 +1,7 @@
+import"./style-Bs521Bt5.js";import{t as e}from"./header-Cv3DZGmB.js";var t=`http://localhost:3000/`,n=localStorage.getItem(`userId`);function r(e){let t=new Date(e),n=new Date,r=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),i=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime(),a=Math.round((r-i)/(1e3*60*60*24));return a===0?`Сегодня`:a===1?`Вчера`:a>1&&a<=7?new Intl.RelativeTimeFormat(`ru`,{numeric:`always`}).format(-a,`day`):t.toLocaleDateString(`ru`,{day:`numeric`,month:`short`,year:`numeric`})}async function i(i){if(!n){location.href=`/sign-in/`;return}let a=await(await fetch(`${t}users/${n}`)).json();e(a),document.querySelector(`.user-email`).textContent=a.email;let o=document.querySelector(`.transactions table tbody`);o&&(o.innerHTML=``,i.forEach(e=>{let t=document.createElement(`tr`);t.innerHTML=`
+            <td>${e.transactionId}</td>
+            <td>${e.walletName}</td>
+            <td>${e.category}</td>
+            <td>${e.amount}</td>
+            <td>${r(e.date)}</td>
+        `,o.appendChild(t)}))}function a(){if(!n){console.log(`Пользователь не авторизован`),location.href=`/sign-in`;return}fetch(`${t}transactions?userId=${n}`).then(e=>e.json()).then(e=>i(e)).catch(e=>console.error(`Ошибка при получении транзакций:`,e))}a();
